@@ -5,11 +5,10 @@ import sys
 import os
 
 
-
+#Only need for creating an EXE file with code
 def resource_path(relative_path):
     """ Get absolute path to resource, works for dev and for PyInstaller """
     try:
-        # PyInstaller creates a temp folder and stores path in _MEIPASS
         base_path = sys._MEIPASS
     except Exception:
         base_path = os.path.abspath(".")
@@ -20,7 +19,7 @@ def resource_path(relative_path):
 
 
 def load_data():
-    path = resource_path("Cannabis.xlsx")
+    path = resource_path("Cannabis.xlsx") #Cannabis.xlsx is the Exel file being searched
     workbook = openpyxl.load_workbook(path)
     sheet = workbook.active
     age_spinbox.config(state="normal")
@@ -80,7 +79,7 @@ def search():
     sheet = workbook.active
     list_values = list(sheet.values)
 
-    path2 = resource_path("SearchResults.xlsx")
+    path2 = resource_path("SearchResults.xlsx") # SearchResults.xlsx is a blank Exel sheet that is used to hold the data that matches the requested data
     workbook2 = openpyxl.load_workbook(path2)
     sheet2 = workbook2.active
     list_values2 = list(sheet2.values)
@@ -147,7 +146,7 @@ style = ttk.Style(root)
 root.tk.call("source", theme_path1)
 root.tk.call("source", theme_path2)
 style.theme_use("forest-dark")
-gender_list= ["M", "F"]
+gender_list= ["M", "F"] # Lists representing the data type in Exel file
 race_list = ["Black", "White", "Other", "Mult", "Native"]
 income_list = ["0-20", "20-40", "40-60", "60-80", "80-100", "100<"]
 area_list = ["City", "Town", "Rural", "Suburbs"]
